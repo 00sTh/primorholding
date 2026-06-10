@@ -26,7 +26,7 @@
 - **Provider:** JWT via jose + bcryptjs (sem Clerk)
 - **File:** `proxy.ts` na raiz (Next.js 16 usa proxy.ts, não middleware.ts)
 - **Cookie:** `admin-token` (httpOnly, 7d)
-- **Admin:** `admin@primorholding.com.br` / `PrimorAdmin@2026`
+- **Admin:** `admin@primorholding.com.br` / `<senha-no-Vercel-env>` (credencial real fora do versionamento)
 
 ## Database
 

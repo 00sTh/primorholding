@@ -1,8 +1,17 @@
 "use server";
 
 import { prisma } from "@/lib/prisma";
+import { getAdminSession } from "@/lib/auth";
 import { contactSchema } from "@/schemas/contact.schema";
 import type { ActionResult } from "@/types";
+
+async function requireAdmin() {
+  const session = await getAdminSession();
+  if (!session) {
+    throw new Error("Não autorizado.");
+  }
+  return session;
+}
 
 export async function submitLead(
   _prevState: ActionResult,
@@ -34,6 +43,7 @@ export async function submitLead(
 }
 
 export async function toggleLeadRead(id: string, currentRead: boolean) {
+  await requireAdmin();
   await prisma.lead.update({
     where: { id },
     data: { read: !currentRead },
@@ -41,11 +51,13 @@ export async function toggleLeadRead(id: string, currentRead: boolean) {
 }
 
 export async function getLeads() {
+  await requireAdmin();
   return prisma.lead.findMany({
     orderBy: { createdAt: "desc" },
   });
 }
 
 export async function getLeadById(id: string) {
+  await requireAdmin();
   return prisma.lead.findUnique({ where: { id } });
 }

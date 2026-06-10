@@ -1,8 +1,12 @@
 import { SignJWT, jwtVerify } from "jose";
 
-const secret = new TextEncoder().encode(
-  process.env.JWT_SECRET || "primor-holding-jwt-secret-fallback"
-);
+if (!process.env.JWT_SECRET) {
+  throw new Error("JWT_SECRET não configurado");
+}
+
+export const jwtSecret = new TextEncoder().encode(process.env.JWT_SECRET);
+
+const secret = jwtSecret;
 
 export async function signJwt(payload: { email: string; role: string }) {
   return await new SignJWT(payload)
