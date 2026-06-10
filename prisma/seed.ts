@@ -12,7 +12,11 @@ const adapter = new PrismaNeon({
 const prisma = new PrismaClient({ adapter });
 
 async function main() {
-  const password = await bcrypt.hash("PrimorAdmin@2026", 12);
+  const seedPassword = process.env.SEED_ADMIN_PASSWORD;
+  if (!seedPassword) {
+    throw new Error("defina SEED_ADMIN_PASSWORD");
+  }
+  const password = await bcrypt.hash(seedPassword, 12);
 
   await prisma.user.upsert({
     where: { email: "admin@primorholding.com.br" },
@@ -24,7 +28,7 @@ async function main() {
     },
   });
 
-  console.log("✅ Admin criado: admin@primorholding.com.br / PrimorAdmin@2026");
+  console.log("✅ Admin criado: admin@primorholding.com.br");
 }
 
 main()

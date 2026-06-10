@@ -1,8 +1,10 @@
 "use server";
 
+import { headers } from "next/headers";
 import { prisma } from "@/lib/prisma";
 import { getAdminSession } from "@/lib/auth";
 import { contactSchema } from "@/schemas/contact.schema";
+import { isRateLimited, ipFromHeaders, RATE_LIMITS } from "@/lib/rate-limit";
 import type { ActionResult } from "@/types";
 
 async function requireAdmin() {
@@ -17,6 +19,16 @@ export async function submitLead(
   _prevState: ActionResult,
   formData: FormData
 ): Promise<ActionResult> {
+  const ip = ipFromHeaders(await headers());
+  if (
+    isRateLimited(`lead:${ip}`, RATE_LIMITS.lead.limit, RATE_LIMITS.lead.windowMs)
+  ) {
+    return {
+      success: false,
+      message: "Muitas solicitações. Aguarde um momento e tente novamente.",
+    };
+  }
+
   const raw = {
     name: formData.get("name") as string,
     email: formData.get("email") as string,

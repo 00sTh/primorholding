@@ -1,18 +1,29 @@
 "use server";
 
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
 import { signJwt } from "@/lib/jwt";
 import { getAdminSession } from "@/lib/auth";
 import { adminLoginSchema } from "@/schemas/admin-login.schema";
+import { isRateLimited, ipFromHeaders, RATE_LIMITS } from "@/lib/rate-limit";
 import type { ActionResult } from "@/types";
 
 export async function loginAdmin(
   _prevState: ActionResult,
   formData: FormData
 ): Promise<ActionResult> {
+  const ip = ipFromHeaders(await headers());
+  if (
+    isRateLimited(`login:${ip}`, RATE_LIMITS.login.limit, RATE_LIMITS.login.windowMs)
+  ) {
+    return {
+      success: false,
+      message: "Muitas tentativas. Tente novamente em alguns minutos.",
+    };
+  }
+
   const raw = {
     email: formData.get("email") as string,
     password: formData.get("password") as string,
