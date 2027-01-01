@@ -3,4 +3,5 @@ export type ActionResult<T = null> = {
   message: string;
   data?: T;
   errors?: Record<string, string[]>;
+  values?: Record<string, string | undefined>;
 };

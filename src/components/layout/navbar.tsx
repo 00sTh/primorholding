@@ -5,9 +5,7 @@ import Link from "next/link";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
-  { label: "Sobre", href: "/sobre" },
-  { label: "Soluções", href: "/solucoes" },
-  { label: "Portfólio", href: "/#portfolio" },
+  { label: "Empresas", href: "/#empresas" },
   { label: "Contato", href: "/contato" },
 ];
 
@@ -33,7 +31,7 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-24 md:h-28">
           {/* Left nav */}
           <nav className="hidden md:flex items-center gap-8 flex-1">
-            {navLinks.slice(0, 2).map((link) => (
+            {navLinks.slice(0, 1).map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
@@ -56,7 +54,7 @@ export default function Navbar() {
 
           {/* Right nav + CTA */}
           <div className="hidden md:flex items-center gap-8 flex-1 justify-end">
-            {navLinks.slice(2).map((link) => (
+            {navLinks.slice(1).map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
@@ -65,9 +63,6 @@ export default function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <Link href="/contato" className="btn-gold text-sm py-2.5 px-5">
-              Fale Conosco
-            </Link>
           </div>
 
           {/* Mobile toggle */}
@@ -75,6 +70,7 @@ export default function Navbar() {
             onClick={() => setOpen(!open)}
             className="md:hidden text-[#6B6057] hover:text-[#1C1510] transition-colors p-2"
             aria-label="Menu"
+            aria-expanded={open}
           >
             {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -95,15 +91,6 @@ export default function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <div className="pt-4">
-              <Link
-                href="/contato"
-                onClick={() => setOpen(false)}
-                className="btn-gold w-full text-sm py-3"
-              >
-                Fale Conosco
-              </Link>
-            </div>
           </div>
         </div>
       )}

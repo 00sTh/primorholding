@@ -53,18 +53,6 @@ export default function HeroSection() {
         }}
       />
 
-      {/* Vertical est. label on right */}
-      <div className="absolute right-8 top-1/2 -translate-y-1/2 hidden lg:flex flex-col items-center gap-3 opacity-30">
-        <div className="w-px h-16 bg-[#C9A96E]" />
-        <span
-          className="text-[#C9A96E] text-[0.6rem] font-semibold tracking-[0.35em] uppercase"
-          style={{ writingMode: "vertical-rl" }}
-        >
-          Est. 2010
-        </span>
-        <div className="w-px h-16 bg-[#C9A96E]" />
-      </div>
-
       {/* Main content — pinned to bottom */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 md:pb-20 pt-40 md:pt-52 w-full">
         {/* Brand lockup */}
@@ -87,35 +75,31 @@ export default function HeroSection() {
         <div className="flex items-center gap-3 mb-6 md:mb-8">
           <span className="inline-block w-2 h-2 rounded-full bg-[#C9A96E]" />
           <span className="text-[#C9A96E] text-xs font-semibold tracking-[0.25em] uppercase">
-            Consultoria &amp; Holding Empresarial
+            Holding · Barueri, SP
           </span>
         </div>
 
-        {/* Headline — editorial scale */}
+        {/* Headline */}
         <h1
-          className="font-serif font-bold text-[#1C1510] leading-[0.95] mb-10"
-          style={{ fontSize: "clamp(3rem, 8vw, 6.75rem)" }}
+          className="font-serif font-bold text-[#1C1510] leading-[1] mb-10 max-w-4xl text-balance"
+          style={{ fontSize: "clamp(2.5rem, 6vw, 5rem)" }}
         >
-          Solidez.
-          <br />
-          <em className="not-italic text-gradient-gold">Estratégia.</em>
-          <br />
-          Crescimento.
+          A holding da Prisma Point e da L&apos;OR Parfum.
         </h1>
 
         {/* Bottom bar */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 pt-8 border-t border-[rgba(201,169,110,0.12)]">
-          <p className="text-[#6B6057] text-base leading-relaxed max-w-md">
-            Transformamos desafios empresariais em oportunidades de crescimento
-            sustentável — com rigor analítico e visão de longo prazo.
+          <p className="text-[#3D352D] text-base leading-relaxed max-w-md">
+            Duas empresas: um estúdio de sites e lojas online e uma loja de
+            perfumes de nicho.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 flex-shrink-0">
-            <Link href="/contato" className="btn-gold">
-              Agendar Reunião
+            <Link href="#empresas" className="btn-gold">
+              Ver as empresas
               <ArrowRight className="w-4 h-4" />
             </Link>
-            <Link href="/solucoes" className="btn-outline-gold">
-              Nossas Soluções
+            <Link href="/contato" className="btn-outline-gold">
+              Fale conosco
             </Link>
           </div>
         </div>

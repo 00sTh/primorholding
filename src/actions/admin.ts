@@ -1,17 +1,29 @@
 "use server";
 
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
 import { signJwt } from "@/lib/jwt";
+import { getAdminSession } from "@/lib/auth";
 import { adminLoginSchema } from "@/schemas/admin-login.schema";
+import { isRateLimited, ipFromHeaders, RATE_LIMITS } from "@/lib/rate-limit";
 import type { ActionResult } from "@/types";
 
 export async function loginAdmin(
   _prevState: ActionResult,
   formData: FormData
 ): Promise<ActionResult> {
+  const ip = ipFromHeaders(await headers());
+  if (
+    isRateLimited(`login:${ip}`, RATE_LIMITS.login.limit, RATE_LIMITS.login.windowMs)
+  ) {
+    return {
+      success: false,
+      message: "Muitas tentativas. Tente novamente em alguns minutos.",
+    };
+  }
+
   const raw = {
     email: formData.get("email") as string,
     password: formData.get("password") as string,
@@ -56,6 +68,9 @@ export async function logoutAdmin() {
 }
 
 export async function getAdminStats() {
+  if (!(await getAdminSession())) {
+    throw new Error("Não autorizado.");
+  }
   const [total, unread, today] = await Promise.all([
     prisma.lead.count(),
     prisma.lead.count({ where: { read: false } }),
@@ -71,6 +86,9 @@ export async function getAdminStats() {
 }
 
 export async function getRecentLeads(limit = 5) {
+  if (!(await getAdminSession())) {
+    throw new Error("Não autorizado.");
+  }
   return prisma.lead.findMany({
     orderBy: { createdAt: "desc" },
     take: limit,

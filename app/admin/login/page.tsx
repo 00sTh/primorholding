@@ -39,7 +39,7 @@ export default function AdminLoginPage() {
                 name="email"
                 type="email"
                 className="input-dark"
-                placeholder="admin@primorholding.com.br"
+                placeholder="seu e-mail de acesso"
                 autoComplete="email"
                 required
               />

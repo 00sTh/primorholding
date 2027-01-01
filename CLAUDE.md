@@ -1,9 +1,9 @@
-# Primor Holding - Consultoria Empresarial
+# Primor Holding - Holding
 
 ## Project
 
 - **Path:** `/home/sth/PrimorHolding`
-- **URL:** `primorholdingp.com.br` ✅ | **Vercel:** `00sths-projects`
+- **URL:** sem domínio próprio (2027-01) | **Vercel:** projeto a criar no `s-t-projects`
 - **GitHub:** `00sTh/primorholding`
 - **Stack:** Next.js 16 (App Router), TypeScript, Tailwind CSS v4, Prisma 7 + Neon, JWT admin, pnpm
 - **Node:** via nvm (`source /home/sth/.nvm/nvm.sh`)
@@ -26,7 +26,7 @@
 - **Provider:** JWT via jose + bcryptjs (sem Clerk)
 - **File:** `proxy.ts` na raiz (Next.js 16 usa proxy.ts, não middleware.ts)
 - **Cookie:** `admin-token` (httpOnly, 7d)
-- **Admin:** `admin@primorholding.com.br` / `PrimorAdmin@2026`
+- **Admin:** `admin@primorholding.com.br` / `<senha-no-Vercel-env>` (credencial real fora do versionamento)
 
 ## Database
 

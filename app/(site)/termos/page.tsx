@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "Termos de Uso" };
+export const metadata: Metadata = {
+  title: "Termos de Uso",
+  description: "Termos de uso do site da Primor Holding.",
+  alternates: { canonical: "/termos" },
+};
 
 export default function TermosPage() {
   return (
@@ -12,7 +16,7 @@ export default function TermosPage() {
             Legal
           </div>
           <h1 className="section-title">Termos de Uso</h1>
-          <p className="text-[#6B6057] mt-4 text-sm">Última atualização: abril de 2026</p>
+          <p className="text-[#6B6057] mt-4 text-sm">Última atualização: janeiro de 2027</p>
         </div>
       </section>
 
@@ -30,11 +34,11 @@ export default function TermosPage() {
               </div>
               <div>
                 <h2 className="text-[#1C1510] font-serif text-xl font-semibold mb-3">3. Propriedade Intelectual</h2>
-                <p>Todo o conteúdo deste site, incluindo textos, imagens e logotipos, é de propriedade da Primor Partnership Holding Ltda e protegido por leis de propriedade intelectual.</p>
+                <p>Todo o conteúdo deste site, incluindo textos, imagens e logotipos, é de propriedade da Primor Partnership Holding Ltda, salvo material de terceiros ou de domínio público, e protegido por leis de propriedade intelectual.</p>
               </div>
               <div>
                 <h2 className="text-[#1C1510] font-serif text-xl font-semibold mb-3">4. Contato</h2>
-                <p>Para dúvidas sobre estes termos, entre em contato: contato@primorholding.com.br</p>
+                <p>Para dúvidas sobre estes termos, use o formulário da página de contato.</p>
               </div>
             </div>
           </div>
