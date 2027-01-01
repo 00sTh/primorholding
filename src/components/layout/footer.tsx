@@ -1,12 +1,10 @@
 import Link from "next/link";
-import { MapPin, Phone, Mail, Linkedin, Instagram } from "lucide-react";
+import { MapPin } from "lucide-react";
+import { company } from "@/lib/site";
 
 const navLinks = [
-  { label: "Sobre a Primor", href: "/sobre" },
-  { label: "Soluções", href: "/solucoes" },
-  { label: "Portfólio", href: "/#portfolio" },
-  { label: "Nossa Equipe", href: "/#time" },
-  { label: "Fale Conosco", href: "/contato" },
+  { label: "Empresas", href: "/#empresas" },
+  { label: "Contato", href: "/contato" },
 ];
 
 export default function Footer() {
@@ -26,20 +24,12 @@ export default function Footer() {
               </div>
             </Link>
             <p className="text-[#6B6057] text-sm leading-relaxed mb-6 max-w-xs">
-              Consultoria empresarial com solidez, estratégia e visão de longo prazo para o crescimento do seu negócio.
+              Holding da Prisma Point e da L&apos;OR Parfum.
             </p>
             <div className="space-y-3">
               <div className="flex items-start gap-3 text-[#6B6057] text-sm">
                 <MapPin className="w-4 h-4 text-[#C9A96E] mt-0.5 flex-shrink-0" />
-                <span>São Paulo, SP — Brasil</span>
-              </div>
-              <div className="flex items-center gap-3 text-[#6B6057] text-sm">
-                <Phone className="w-4 h-4 text-[#C9A96E] flex-shrink-0" />
-                <span>(11) 3000-0000</span>
-              </div>
-              <div className="flex items-center gap-3 text-[#6B6057] text-sm">
-                <Mail className="w-4 h-4 text-[#C9A96E] flex-shrink-0" />
-                <span>contato@primorholding.com.br</span>
+                <span>{company.city}</span>
               </div>
             </div>
           </div>
@@ -59,24 +49,6 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-            <div className="flex items-center gap-3 mt-8">
-              <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded-lg border border-[rgba(0,0,0,0.08)] flex items-center justify-center text-[#6B6057] hover:text-[#C9A96E] hover:border-[rgba(201,169,110,0.3)] transition-all"
-              >
-                <Linkedin className="w-4 h-4" />
-              </a>
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded-lg border border-[rgba(0,0,0,0.08)] flex items-center justify-center text-[#6B6057] hover:text-[#C9A96E] hover:border-[rgba(201,169,110,0.3)] transition-all"
-              >
-                <Instagram className="w-4 h-4" />
-              </a>
-            </div>
           </div>
 
           {/* CNPJ Card */}
@@ -89,10 +61,10 @@ export default function Footer() {
               </div>
               <div>
                 <p className="text-[#6B6057] text-xs uppercase tracking-wider mb-1">CNPJ</p>
-                <p className="text-[#C9A96E] text-sm font-medium tracking-wider">59.120.382/0001-30</p>
+                <p className="text-[#1C1510] text-sm font-medium tracking-wider">59.120.382/0001-30</p>
               </div>
               <div>
-                <p className="text-[#6B6057] text-xs uppercase tracking-wider mb-1">Fundador</p>
+                <p className="text-[#6B6057] text-xs uppercase tracking-wider mb-1">Sócio-administrador</p>
                 <p className="text-[#1C1510] text-sm">João Antonio Lopes Corrêa</p>
               </div>
             </div>

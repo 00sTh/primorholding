@@ -3,7 +3,7 @@
 ## Project
 
 - **Path:** `/home/sth/PrimorHolding`
-- **URL:** `primorholdingp.com.br` ✅ | **Vercel:** `00sths-projects`
+- **URL:** sem domínio próprio (2027-01) | **Vercel:** projeto a criar no `s-t-projects`
 - **GitHub:** `00sTh/primorholding`
 - **Stack:** Next.js 16 (App Router), TypeScript, Tailwind CSS v4, Prisma 7 + Neon, JWT admin, pnpm
 - **Node:** via nvm (`source /home/sth/.nvm/nvm.sh`)

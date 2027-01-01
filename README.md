@@ -1,26 +1,10 @@
-# Primor Holding — Site Institucional
+# Primor Holding
 
-Site institucional da **PRIMOR PARTNERSHIP HOLDING LTDA** (CNPJ 59.120.382/0001-30), consultoria empresarial liderada por Joao Antonio Lopes Correa.
+Site da **PRIMOR PARTNERSHIP HOLDING LTDA** (CNPJ 59.120.382/0001-30): as empresas Prisma Point e L'OR Parfum, formulário de contato e um painel admin para ler as mensagens.
 
 ## Stack
 
-- **Framework:** Next.js 16 (App Router) + TypeScript
-- **Estilo:** Tailwind CSS v4 (CSS-first, sem tailwind.config.js)
-- **Banco de dados:** PostgreSQL via Neon (prod) / Docker (dev) + Prisma 7
-- **Autenticacao:** Clerk v7 (apenas area admin)
-- **Upload de imagens:** Cloudinary
-- **Animacoes:** framer-motion
-- **Deploy:** Vercel
-
-## Funcionalidades
-
-- Pagina inicial com secoes Hero, Sobre, Servicos, Depoimentos e Contato
-- Formulario de contato com honeypot anti-spam
-- Botao flutuante de WhatsApp
-- Banner de consentimento de cookies (LGPD)
-- Paginas legais: Politica de Privacidade e Termos de Uso
-- Painel admin (protegido por Clerk): CRUD de servicos, depoimentos, posts de blog, visualizador de contatos
-- SEO completo: meta tags, OpenGraph, sitemap.xml, robots.txt
+Next.js 16, TypeScript, Tailwind CSS v4, Prisma 7 com PostgreSQL (Neon em produção, Docker em desenvolvimento), sessão do admin com JWT e bcrypt. Deploy na Vercel.
 
 ## Configuracao Local
 
@@ -61,31 +45,13 @@ Acesse [http://localhost:3000](http://localhost:3000).
 
 ## Variaveis de Ambiente
 
-Copie `.env.example` para `.env.local` e preencha:
-
-| Variavel | Descricao |
-|----------|-----------|
-| `DATABASE_URL` | URL do banco de dados PostgreSQL (pooled para Neon) |
-| `DIRECT_URL` | URL direta do banco (sem pooler, para migrations) |
-| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | Chave publica do Clerk |
-| `CLERK_SECRET_KEY` | Chave secreta do Clerk |
-| `NEXT_PUBLIC_CLERK_SIGN_IN_URL` | `/sign-in` |
-| `NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL` | `/admin` |
-| `CLOUDINARY_CLOUD_NAME` | Nome do cloud no Cloudinary |
-| `CLOUDINARY_API_KEY` | API Key do Cloudinary |
-| `CLOUDINARY_API_SECRET` | API Secret do Cloudinary |
-| `NEXT_PUBLIC_SITE_URL` | URL do site em producao (ex: `https://primorholdingp.com.br`) |
+Os nomes e o uso de cada uma estão em `.env.example`.
 
 ## Deploy no Vercel
 
-1. Faca push para o GitHub (`git push origin main`)
-2. Importe o repositorio no [Vercel](https://vercel.com/new)
-3. Configure todas as variaveis de ambiente no painel Vercel (Settings -> Environment Variables)
-4. Deploy sera feito automaticamente a cada push para `main`
-5. Apos o primeiro deploy, execute o seed no banco de producao:
-   ```bash
-   DIRECT_URL="<sua-neon-direct-url>" DATABASE_URL="<neon-pooled-url>" pnpm db:seed
-   ```
+1. Importe o repositório e configure `DATABASE_URL`, `DIRECT_URL`, `JWT_SECRET` e `NEXT_PUBLIC_SITE_URL`.
+2. Em um banco novo, rode `pnpm db:push`.
+3. Crie o admin com `SEED_ADMIN_PASSWORD` definida no terminal: `pnpm db:seed`.
 
 ## Comandos Uteis
 

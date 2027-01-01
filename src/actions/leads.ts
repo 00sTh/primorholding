@@ -46,7 +46,15 @@ export async function submitLead(
     };
   }
 
-  await prisma.lead.create({ data: parsed.data });
+  try {
+    await prisma.lead.create({ data: parsed.data });
+  } catch (error) {
+    console.error("lead não gravado", error);
+    return {
+      success: false,
+      message: "Não foi possível enviar agora. Tente novamente mais tarde.",
+    };
+  }
 
   return {
     success: true,
