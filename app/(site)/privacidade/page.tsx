@@ -27,15 +27,15 @@ export default function PrivacidadePage() {
               <p>O controlador dos dados é a PRIMOR PARTNERSHIP HOLDING LTDA, CNPJ 59.120.382/0001-30, de Barueri, SP. O site é hospedado na Vercel e as mensagens do formulário ficam em um banco de dados da Neon.</p>
               <div>
                 <h2 className="text-[#1C1510] font-serif text-xl font-semibold mb-3">1. Informações que coletamos</h2>
-                <p>Coletamos informações fornecidas diretamente por você ao preencher formulários de contato em nosso site, como nome, e-mail, telefone e mensagem.</p>
+                <p>Coletamos informações fornecidas diretamente por você ao preencher formulários de contato em nosso site, como nome, e-mail, telefone, empresa e mensagem. O endereço IP é usado para limitar envios repetidos.</p>
               </div>
               <div>
                 <h2 className="text-[#1C1510] font-serif text-xl font-semibold mb-3">2. Como usamos suas informações</h2>
-                <p>As informações coletadas são utilizadas exclusivamente para responder às suas solicitações de contato .</p>
+                <p>As informações coletadas são utilizadas exclusivamente para responder às suas solicitações de contato.</p>
               </div>
               <div>
                 <h2 className="text-[#1C1510] font-serif text-xl font-semibold mb-3">3. Compartilhamento de dados</h2>
-                <p>Não compartilhamos suas informações pessoais com terceiros, exceto quando exigido por lei ou necessário para prestação dos serviços contratados.</p>
+                <p>Não compartilhamos suas informações pessoais com terceiros, exceto com os provedores de hospedagem e banco de dados citados acima ou quando exigido por lei.</p>
               </div>
               <div>
                 <h2 className="text-[#1C1510] font-serif text-xl font-semibold mb-3">4. Seus direitos</h2>

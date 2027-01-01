@@ -19,16 +19,6 @@ export async function submitLead(
   _prevState: ActionResult,
   formData: FormData
 ): Promise<ActionResult> {
-  const ip = ipFromHeaders(await headers());
-  if (
-    isRateLimited(`lead:${ip}`, RATE_LIMITS.lead.limit, RATE_LIMITS.lead.windowMs)
-  ) {
-    return {
-      success: false,
-      message: "Muitas solicitações. Aguarde um momento e tente novamente.",
-    };
-  }
-
   const raw = {
     name: formData.get("name") as string,
     email: formData.get("email") as string,
@@ -42,7 +32,19 @@ export async function submitLead(
     return {
       success: false,
       message: "Verifique os campos e tente novamente.",
+      values: raw,
       errors: parsed.error.flatten().fieldErrors as Record<string, string[]>,
+    };
+  }
+
+  const ip = ipFromHeaders(await headers());
+  if (
+    isRateLimited(`lead:${ip}`, RATE_LIMITS.lead.limit, RATE_LIMITS.lead.windowMs)
+  ) {
+    return {
+      success: false,
+      values: raw,
+      message: "Muitas solicitações. Aguarde um momento e tente novamente.",
     };
   }
 
@@ -53,12 +55,13 @@ export async function submitLead(
     return {
       success: false,
       message: "Não foi possível enviar agora. Tente novamente mais tarde.",
+      values: raw,
     };
   }
 
   return {
     success: true,
-    message: "Mensagem enviada com sucesso! Entraremos em contato em breve.",
+    message: "Recebemos a sua mensagem.",
   };
 }
 

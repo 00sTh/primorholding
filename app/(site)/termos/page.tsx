@@ -34,7 +34,7 @@ export default function TermosPage() {
               </div>
               <div>
                 <h2 className="text-[#1C1510] font-serif text-xl font-semibold mb-3">3. Propriedade Intelectual</h2>
-                <p>Todo o conteúdo deste site, incluindo textos, imagens e logotipos, é de propriedade da Primor Partnership Holding Ltda e protegido por leis de propriedade intelectual.</p>
+                <p>Todo o conteúdo deste site, incluindo textos, imagens e logotipos, é de propriedade da Primor Partnership Holding Ltda, salvo material de terceiros ou de domínio público, e protegido por leis de propriedade intelectual.</p>
               </div>
               <div>
                 <h2 className="text-[#1C1510] font-serif text-xl font-semibold mb-3">4. Contato</h2>

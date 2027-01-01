@@ -31,85 +31,91 @@ export default function ContactForm() {
         </div>
       )}
       <form action={action} className="space-y-5">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                      <div>
-                        <label className="label-dark" htmlFor="name">
-                          Nome *
-                        </label>
-                        <input
-                          id="name"
-                          name="name"
-                          type="text"
-                          placeholder="Seu nome completo"
-                          className="input-dark"
-                          required
-                        />
-                        {state.errors?.name && (
-                          <p className="text-red-700 text-xs mt-1">{state.errors.name[0]}</p>
-                        )}
-                      </div>
-                      <div>
-                        <label className="label-dark" htmlFor="email">
-                          E-mail *
-                        </label>
-                        <input
-                          id="email"
-                          name="email"
-                          type="email"
-                          placeholder="seu@email.com"
-                          className="input-dark"
-                          required
-                        />
-                        {state.errors?.email && (
-                          <p className="text-red-700 text-xs mt-1">{state.errors.email[0]}</p>
-                        )}
-                      </div>
-                    </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label className="label-dark" htmlFor="name">
+              Nome *
+            </label>
+            <input
+              id="name"
+              name="name"
+              defaultValue={state.values?.name}
+              minLength={2}
+              type="text"
+              placeholder="Seu nome completo"
+              className="input-dark"
+              required
+            />
+            {state.errors?.name && (
+              <p className="text-red-700 text-xs mt-1">{state.errors.name[0]}</p>
+            )}
+          </div>
+          <div>
+            <label className="label-dark" htmlFor="email">
+              E-mail *
+            </label>
+            <input
+              id="email"
+              name="email"
+              defaultValue={state.values?.email}
+              type="email"
+              placeholder="seu@email.com"
+              className="input-dark"
+              required
+            />
+            {state.errors?.email && (
+              <p className="text-red-700 text-xs mt-1">{state.errors.email[0]}</p>
+            )}
+          </div>
+        </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                      <div>
-                        <label className="label-dark" htmlFor="phone">
-                          Telefone
-                        </label>
-                        <input
-                          id="phone"
-                          name="phone"
-                          type="tel"
-                          placeholder="(11) 99999-9999"
-                          className="input-dark"
-                        />
-                      </div>
-                      <div>
-                        <label className="label-dark" htmlFor="company">
-                          Empresa
-                        </label>
-                        <input
-                          id="company"
-                          name="company"
-                          type="text"
-                          placeholder="Nome da empresa"
-                          className="input-dark"
-                        />
-                      </div>
-                    </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label className="label-dark" htmlFor="phone">
+              Telefone
+            </label>
+            <input
+              id="phone"
+              name="phone"
+              defaultValue={state.values?.phone}
+              type="tel"
+              placeholder="DDD e número"
+              className="input-dark"
+            />
+          </div>
+          <div>
+            <label className="label-dark" htmlFor="company">
+              Empresa
+            </label>
+            <input
+              id="company"
+              name="company"
+              defaultValue={state.values?.company}
+              type="text"
+              placeholder="Nome da empresa"
+              className="input-dark"
+            />
+          </div>
+        </div>
 
-                    <div>
-                      <label className="label-dark" htmlFor="message">
-                        Mensagem *
-                      </label>
-                      <textarea
-                        id="message"
-                        name="message"
-                        rows={5}
-                        placeholder="Conte-nos sobre seu desafio ou oportunidade..."
-                        className="input-dark resize-none"
-                        required
-                      />
-                      {state.errors?.message && (
-                        <p className="text-red-700 text-xs mt-1">{state.errors.message[0]}</p>
-                      )}
-                    </div>
-
+        <div>
+          <label className="label-dark" htmlFor="message">
+            Mensagem *
+          </label>
+          <textarea
+            id="message"
+            name="message"
+            defaultValue={state.values?.message}
+            minLength={10}
+            rows={5}
+            placeholder="Sua mensagem"
+            className="input-dark resize-none"
+            required
+          />
+          {state.errors?.message && (
+            <p className="text-red-700 text-xs mt-1">{state.errors.message[0]}</p>
+          )}
+        </div>
         <p className="text-xs text-[#6B6057]">
           Usamos esses dados para responder. Veja a{" "}
           <Link href="/privacidade" className="underline">

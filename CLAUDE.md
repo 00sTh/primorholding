@@ -1,4 +1,4 @@
-# Primor Holding - Consultoria Empresarial
+# Primor Holding - Holding
 
 ## Project
 
